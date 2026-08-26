@@ -3,7 +3,7 @@
 Full NAND partition backup from a ZKTeco SpeedFace V4L (Hisilicon
 Hi3516DV300/Hi3516CV500 access-control terminal), captured 2026-08-26
 from a fully booted, working device after recovering it from a UBIFS
-rootfs corruption (see [speedface-v4l-doom](https://github.com/S7ruc7ureV01d/speedface-v4l-doom)
+rootfs corruption (see [zkteco-speedface-v4l-doom](https://github.com/S7ruc7ureV01d/zkteco-speedface-v4l-doom)
 for the story of how that happened and how it was fixed).
 
 This is a **known-good reference image** — use it to restore a unit
