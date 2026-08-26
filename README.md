@@ -11,6 +11,25 @@ that's ended up in the same kind of broken state (UBIFS corruption
 after a bad bootarg edit or interrupted write), or just to have a
 backup before experimenting on your own device.
 
+## Which release to use
+
+Two releases are available, identical except for one thing:
+
+- **[v1.1](../../releases/tag/v1.1)** (recommended) — the root/zkteco
+  account password is already changed to `make.believe`. Flash this
+  if you just want a working device without a manual `/etc/shadow`
+  edit afterward — **change that password again once you're in**,
+  it's a public default now that this repo exists.
+- **[v1.0](../../releases/tag/v1.0)** — the original as-captured dump,
+  stock ZKTeco default credentials (unknown/not recovered — see the
+  companion [zkteco-speedface-v4l-doom](https://github.com/S7ruc7ureV01d/zkteco-speedface-v4l-doom)
+  repo for how this device's password was originally set from a root
+  shell, since the real stock password was never recovered).
+
+`boot`/`kernel`/`logo` are byte-identical between the two releases;
+only `rootfs` (`/etc/shadow`) and `userdata` (live app state — logs,
+databases — differs incidentally between any two captures) differ.
+
 ## What's here
 
 Raw MTD partition dumps, taken via `/dev/mtd0`–`/dev/mtd4` from a live
@@ -142,9 +161,11 @@ issue.
 
 ## Credentials
 
-The stock device ships with a `root`/`zkteco` account whose password
-hash is baked into this image's `rootfs`/`userdata`. **Change it after
-restoring**, from the same rescue root shell used above:
+Both releases ship with a `root`/`zkteco` account whose password hash
+is baked into the image's `rootfs`. **v1.1's password is `make.believe`
+— change it after restoring**, from the same rescue root shell used
+above (v1.0's original stock password was never recovered, so there's
+nothing to log in with there until you set one this same way):
 
 ```sh
 openssl passwd -6 -salt <any-salt> 'your-new-password'
