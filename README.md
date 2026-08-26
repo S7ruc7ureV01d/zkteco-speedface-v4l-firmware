@@ -3,7 +3,7 @@
 Full NAND partition backup from a ZKTeco SpeedFace V4L (Hisilicon
 Hi3516DV300/Hi3516CV500 access-control terminal), captured 2026-08-26
 from a fully booted, working device after recovering it from a UBIFS
-rootfs corruption (see [speedface-v4l-doom](../../speedface-v4l-doom)
+rootfs corruption (see [speedface-v4l-doom](https://github.com/S7ruc7ureV01d/speedface-v4l-doom)
 for the story of how that happened and how it was fixed).
 
 This is a **known-good reference image** — use it to restore a unit
@@ -142,8 +142,18 @@ issue.
 
 ## Credentials
 
-The stock device ships with a root/zkteco account whose password hash
-is baked into this image's `rootfs`/`userdata`. **Change it after
-restoring** — see the companion [speedface-v4l-doom](../../speedface-v4l-doom)
-repo's README for how to do that from a root shell (`/etc/shadow`,
-same rescue-boot method as above).
+The stock device ships with a `root`/`zkteco` account whose password
+hash is baked into this image's `rootfs`/`userdata`. **Change it after
+restoring**, from the same rescue root shell used above:
+
+```sh
+openssl passwd -6 -salt <any-salt> 'your-new-password'
+# copy the $6$... hash it prints, then:
+sed -i "s#^root:[^:]*:#root:<paste-hash-here>:#" /etc/shadow
+sed -i "s#^zkteco:[^:]*:#zkteco:<paste-hash-here>:#" /etc/shadow
+sync
+```
+
+SSH (dropbear, port 3718) is configured with `-w`, which blocks direct
+root login regardless of password — log in as `zkteco` and `su` to
+root.
