@@ -1,0 +1,5 @@
+10e1310d2e35d7f55e2d15c99cc25bb0  mtd0_boot.bin
+308aca355ce9d8d6922b82f9870c55bd  mtd1_kernel.bin
+1faaf7b24782ad49e102e0ec91e9359b  mtd2_rootfs.bin
+5d5b57cd2668aa776fda3e244d09b2d4  mtd3_logo.bin
+f982908ba98641c553918ca3d8572977  mtd4_userdata.bin
